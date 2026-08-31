@@ -39,6 +39,34 @@ app.post("/api/threads", (req, res) => {
   setTimeout(() => res.status(201).json(thread), 600);
 });
 
+app.put("/api/threads/:id", (req, res) => {
+  const { id } = req.params;
+  const { title, body } = req.body || {};
+
+  const thread = threads.find((t) => t.id === parseInt(id));
+  if (!thread) {
+    return res.status(404).json({ error: "Thread not found." });
+  }
+
+  if (title !== undefined) thread.title = String(title).trim();
+  if (body !== undefined) thread.body = String(body).trim();
+  thread.createdAt = Date.now();
+
+  res.json(thread);
+});
+
+app.delete("/api/threads/:id", (req, res) => {
+  const { id } = req.params;
+  const index = threads.findIndex((t) => t.id === parseInt(id));
+
+  if (index === -1) {
+    return res.status(404).json({ error: "Thread not found." });
+  }
+
+  threads.splice(index, 1);
+  res.status(204).send();
+});
+
 const PORT = 3001;
 app.listen(PORT, () => {
   console.log(`✅ Threadbase API running on http://localhost:${PORT}`);

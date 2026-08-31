@@ -2,6 +2,7 @@
 // It reads the ['threads'] query — the SAME key you'll invalidate after a successful post.
 import { useQuery } from "@tanstack/react-query";
 import { getThreads } from "../services/threads.service";
+import ThreadItem from "./ThreadItem";
 
 export default function ThreadList() {
   const { data, isPending, isError, error } = useQuery({
@@ -15,9 +16,8 @@ export default function ThreadList() {
   return (
     <ul className="threads">
       {data.map((t) => (
-        <li className="card" key={t.id}>
-          <h3>{t.title}</h3>
-          <p>{t.body}</p>
+        <li key={t.id}>
+          <ThreadItem thread={t} />
         </li>
       ))}
     </ul>
